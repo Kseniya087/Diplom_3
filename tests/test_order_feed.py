@@ -21,7 +21,6 @@ class TestMainPage:
 
         authorized_driver.get(Url.ORDER_FEED_URL)
         
-        time.sleep(2) 
         authorized_driver.refresh() 
     
         new_total = int(order_feed.get_total_orders_count())
@@ -41,7 +40,6 @@ class TestMainPage:
                 
         authorized_driver.get(Url.ORDER_FEED_URL)
                 
-        time.sleep(2) 
         authorized_driver.refresh()
                 
         new_today = int(order_feed.get_today_orders_count())
@@ -57,8 +55,7 @@ class TestMainPage:
         order_number = main_page.create_order()      
 
         authorized_driver.get(Url.ORDER_FEED_URL)
-        authorized_driver.get(Url.ORDER_FEED_URL)
-        time.sleep(0.5) 
+        order_feed.wait_for_order_in_progress(order_number)
 
         assert order_feed.is_order_in_progress(order_number)
 

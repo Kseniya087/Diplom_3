@@ -12,18 +12,14 @@ class TestMainPage:
         
         main_page.click_order_feed()
         
-        assert "/feed" in browser.current_url
+        assert main_page.is_url_contains("/feed")
 
     @allure.title("Переход по клику на раздел 'Конструктор'")
     def test_click_constructor_from_order_feed(self, browser):
         main_page = MainPage(browser)
-        browser.get(Url.MAIN_URL)
-
-        main_page.click_order_feed()
-        assert "/feed" in browser.current_url
-
+        browser.get(Url.ORDER_FEED_URL)
         main_page.click_constructor()
-        assert "/feed" not in browser.current_url
+        assert not main_page.is_url_contains("/feed")
 
     @allure.title("При клике на 'Ингредиент' появляется окно с деталями")
     def test_click_ingredient_modal_opened(self, browser):
@@ -32,15 +28,12 @@ class TestMainPage:
 
         main_page.click_ingredient()
         assert main_page.is_modal_opened()
-
-    @allure.title("Всплывающее окно закрывается кликом по крестику")
+    
+    @allure.step("Всплывающее окно закрывается кликом по крестику")
     def test_close_modal_by_click_cross(self, browser):
         main_page = MainPage(browser)
         browser.get(Url.MAIN_URL)
-
         main_page.click_ingredient()
-        assert main_page.is_modal_opened()
-
         main_page.close_modal()
         assert main_page.is_modal_closed()
 
